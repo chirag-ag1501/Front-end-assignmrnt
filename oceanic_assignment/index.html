@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oceanic Airlines — Home</title>
+  <!-- Non-standard font for browsers that support it -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container">
+      <a href="#" class="logo" aria-label="Oceanic Airlines home">
+        <!-- Inline SVG logo for crisp scaling and accessibility -->
+        <svg width="120" height="40" viewBox="0 0 300 100" aria-hidden="true" focusable="false" role="img">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#0b6ea8"/>
+              <stop offset="1" stop-color="#034f6a"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="300" height="100" fill="none"/>
+          <g transform="translate(10,10)">
+            <path d="M10 60 C40 10, 120 10, 150 60 C120 50, 60 50, 10 60 Z" fill="url(#g)"></path>
+            <text x="170" y="55" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="36" fill="#022" aria-hidden="false">Oceanic Airlines</text>
+          </g>
+        </svg>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Book</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Destinations</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Manage</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Check-in</a></li>
+          <li class="nav-item"><a href="#" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero" role="main">
+    <div class="container hero-inner">
+      <h1>Welcome to Oceanic Airlines</h1>
+      <p class="lead">Fly comfortably across the world with exceptional service and unbeatable fares.</p>
+      <a class="cta" href="#" role="button">Book Your Flight</a>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© <span id="year"></span> Oceanic Airlines. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Accessibility: set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // If user prefers reduced motion, disable nav animation via a CSS class (progressive enhancement)
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('reduced-motion');
+    }
+  </script>
+</body>
+</html>

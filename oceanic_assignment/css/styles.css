@@ -1,0 +1,206 @@
+/* styles.css - Oceanic Airlines mock homepage
+   Author: Generated for assignment
+   Notes:
+   - Uses progressive enhancement: basic colors and backgrounds first, advanced visuals (gradients, textures)
+     applied for browsers that support them.
+   - Navigation is built from an HTML list and styled as tabs with top rounded corners and a small arrow.
+*/
+
+/* Basic reset and typography */
+:root{
+  --bg-color: #0f4c5c;
+  --panel-bg: rgba(255,255,255,0.95);
+  --accent: #0b6ea8;
+  --text: #04222b;
+  --nav-height: 56px;
+  --nav-pop: 14px;
+}
+
+/* Page background: solid color fallback first */
+html,body{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: #042b34;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  /* subtle textured overlay for browsers that support background-image */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><rect fill="%230f4c5c" width="40" height="40"/><g opacity="0.03" fill="%23ffffff"><circle cx="6" cy="6" r="2"/><circle cx="20" cy="20" r="2"/><circle cx="34" cy="34" r="2"/></g></svg>');
+  background-repeat: repeat;
+  background-blend-mode: overlay;
+}
+
+/* container for centered layout */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:12px 20px;
+  box-sizing:border-box;
+}
+
+/* Header layout */
+.site-header{
+  padding:8px 0 0 0;
+}
+.logo{
+  display:inline-block;
+  vertical-align:middle;
+  text-decoration:none;
+}
+
+/* NAVIGATION: horizontal list */
+.main-nav{
+  display:inline-block;
+  vertical-align:middle;
+  margin-left:30px;
+  margin-top:6px;
+}
+
+/* nav-list base */
+.nav-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:8px;
+  align-items:flex-end;
+}
+
+/* each nav item appears like a tab with top-rounded corners */
+.nav-item{
+  position:relative;
+  z-index:1;
+}
+
+/* link baseline - accessible focus styles */
+.nav-link{
+  display:block;
+  text-decoration:none;
+  padding:12px 20px;
+  background-color:#0b6ea8; /* fallback color */
+  color:white;
+  border-top-left-radius:12px;
+  border-top-right-radius:12px;
+  box-shadow:0 2px 0 rgba(0,0,0,0.15);
+  transform-origin:center bottom;
+  height:var(--nav-height);
+  line-height:32px;
+  transition: transform 0.5s, height 0.5s, background 0.5s;
+  position:relative;
+  overflow:visible;
+}
+
+/* small arrow at the top of each tab - created with ::before pseudo-element */
+.nav-link::before{
+  content:'';
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0; height:0;
+  border-left:10px solid transparent;
+  border-right:10px solid transparent;
+  border-bottom:10px solid #0b6ea8; /* fallback to match background-color */
+  transition: opacity 0.12s;
+  pointer-events:none;
+}
+
+/* Hover/pop-up behavior */
+.nav-link:hover,
+.nav-link:focus{
+  /* background image appears on hover (progressive enhancement) */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="%230b6ea8"/><path d="M0 40 Q20 0 40 20 T80 10 L80 40 Z" fill="%23015973" opacity="0.12"/></svg>');
+  background-size:cover;
+  /* for browsers that support linear-gradient, add it on top */
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.06)),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="%230b6ea8"/><path d="M0 40 Q20 0 40 20 T80 10 L80 40 Z" fill="%23015973" opacity="0.12"/></svg>');
+  height: calc(var(--nav-height) + var(--nav-pop));
+  transform: translateY(-6px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+}
+
+/* When hovered, the small arrow should disappear immediately */
+.nav-link:hover::before,
+.nav-link:focus::before{
+  opacity:0;
+}
+
+/* focus-visible for keyboard users */
+.nav-link:focus-visible{
+  outline:3px solid rgba(255,255,255,0.15);
+  outline-offset:3px;
+}
+
+/* Ensure keyboard users can tab to nav */
+.nav-link:focus{
+  z-index:2;
+}
+
+/* Hero section styling */
+.hero{
+  padding:40px 0;
+  min-height:280px;
+  display:flex;
+  align-items:center;
+  color:var(--panel-bg);
+}
+.hero-inner{
+  background:rgba(255,255,255,0.95);
+  padding:28px;
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);
+}
+.hero h1{
+  margin-top:0;
+  font-size:32px;
+  color:var(--text);
+}
+.lead{
+  margin:8px 0 20px 0;
+  color:#234b51;
+}
+.cta{
+  display:inline-block;
+  padding:12px 18px;
+  background:linear-gradient(90deg,var(--accent),#036b86);
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  box-shadow:0 4px 8px rgba(3,79,106,0.25);
+}
+
+/* Footer */
+.site-footer{
+  padding:18px 0;
+  color:#d8eef4;
+  text-align:center;
+}
+
+/* Accessibility & progressive enhancement: respects reduced motion */
+.reduced-motion .nav-link,
+@media (prefers-reduced-motion: reduce){
+  .nav-link{
+    transition:none !important;
+  }
+}
+
+/* Small screens: stack header elements */
+@media (max-width:700px){
+  .main-nav{
+    display:block;
+    margin:14px 0 0 0;
+  }
+  .nav-list{
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .nav-link{
+    padding:10px 12px;
+    height:44px;
+  }
+}
